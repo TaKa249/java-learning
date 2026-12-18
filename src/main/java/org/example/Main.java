@@ -1,17 +1,29 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.util.Locale;
+import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Scanner scanner = new Scanner(System.in);
+        scanner.useLocale(Locale.US);
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        System.out.print("Введите начальную сумму вклада: ");
+        double initialSum = scanner.nextDouble();
+
+        System.out.print("Введите годовую процентную ставку (%): ");
+        double rate = scanner.nextDouble();
+
+        System.out.print("Введите срок вклада в годах: ");
+        int years = scanner.nextInt();
+
+        double currentSum = initialSum;
+
+        for (int year = 1; year <= years; year++) {
+            currentSum = currentSum + (currentSum * rate / 100);
+            System.out.printf("Год %d: %.2f руб.%n", year, currentSum);
         }
+
+        double profit = currentSum - initialSum;
+        System.out.printf("Чистая прибыль за %d лет: %.2f руб.%n", years, profit);
     }
 }
