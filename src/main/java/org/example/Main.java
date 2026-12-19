@@ -25,5 +25,9 @@ public class Main {
 
         double profit = currentSum - initialSum;
         System.out.printf("Чистая прибыль за %d лет: %.2f руб.%n", years, profit);
+
+        if (profit >= 15000) {
+            System.out.println("Вы в плюсе");
+        }
     }
 }
